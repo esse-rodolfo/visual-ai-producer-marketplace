@@ -3,6 +3,12 @@
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] - 2026-10-30
+
+### Adicionado
+
+- Seção "Autorização repassada pela Aura" no agente: bloco `AUTORIZAÇÃO DO RODOLFO` (fala literal, operação, alvo) vale como o Sim explícito; o que ficar fora do bloco volta como pendência.
+
 ## [0.2.0] - 2026-10-22
 
 ### Adicionado
