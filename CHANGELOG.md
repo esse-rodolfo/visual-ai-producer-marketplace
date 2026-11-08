@@ -3,6 +3,12 @@
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- A rota "Marca (paleta, logo, brandbook)" de `gerar-higgsfield/SKILL.md` (linha 33, `higgsfield-brandkit`) e a menção no README passam a apontar para o `brand-designer` (marca e peça determinística em SVG/HTML); aqui fica só a peça que precisa de imagem gerada por IA.
+
 ## [0.3.0] - 2026-10-30
 
 ### Adicionado
