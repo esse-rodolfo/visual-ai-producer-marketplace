@@ -13,7 +13,8 @@ com o custo dito antes e cada peça aprovada em lote.
 | Personagem consistente por imagem de referência, inclusive "sem rosto" | funciona |
 | Quadro inicial (imagem) aprovado, depois clipe (Seedance 2.0 / Kling 3.0) | funciona |
 | Loop fechado com o mesmo quadro no início e no fim | funciona |
-| Foto de produto, brandkit, thumbnail, Soul ID | pelas skills oficiais no envelope |
+| Foto de produto, imagem de marca por IA (mockup, embalagem, merch), thumbnail, Soul ID | pelas skills oficiais no envelope |
+| Logo, kit de marca, brandbook, arte estática em SVG ou HTML | fora daqui: `brand-designer` |
 | Modelo 3D por IA (imagem para GLB) pelo MCP `higgsfield-blender` | funciona com o Blender aberto |
 | Segundo gerador (OpenRouter, fal, Gemini) | próxima fatia, com ADR |
 

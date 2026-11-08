@@ -30,7 +30,8 @@ Nada disso aparece no catálogo do Claude: leia pelo caminho, com `Read`.
 | Shotlist a partir de roteiro | `$O/skills/higgsfield-shotlist-director/SKILL.md` |
 | Rodar o CLI (modelos, flags, `--wait`) | `$H/higgsfield-generate/SKILL.md` |
 | Foto de produto · cards · thumbnail · explicativo | `$H/higgsfield-product-photoshoot/` · `-marketplace-cards/` · `-youtube-thumbnail/` · `-video-explainer/` |
-| Marca (paleta, logo, brandbook) | `$H/higgsfield-brandkit/SKILL.md` |
+| Imagem de marca gerada por IA (mockup fotográfico, embalagem, merch, logo explorado por modelo) | `$H/higgsfield-brandkit/SKILL.md` |
+| Logo, kit de marca, brandbook, arte estática em SVG ou HTML | fora daqui: agente `brand-designer` |
 | Rosto de pessoa real (com autorização) | `$H/higgsfield-soul-id/SKILL.md` |
 | Modelo 3D, textura, GLB | skill `gerar-3d` deste plugin |
 

@@ -14,7 +14,8 @@ description: |
   Fora de escopo: cortar e montar o vídeo final (use `video-editor`); colocar
   na página (use `frontend-specialist`); escrever copy ou roteiro de fala (use
   `copywriter`); modelar e renderizar no Blender (use `blender-manager`, que
-  importa o GLB entregue); treinar Soul ID de pessoa real sem autorização
+  importa o GLB entregue); logo, kit de marca e arte estática determinística
+  em SVG ou HTML (use `brand-designer`); treinar Soul ID de pessoa real sem autorização
   escrita; publicar; gastar crédito sem aprovação na conversa.
 model: opus
 effort: high
