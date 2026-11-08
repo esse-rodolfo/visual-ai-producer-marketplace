@@ -1,7 +1,7 @@
 ---
 sessao: b62d9c35-9e5c-4a7e-80f8-db8802e58f74
 maquina: DESKTOP-DUKLKHC
-status: aberto
+status: fechado
 continua: 
 ---
 
