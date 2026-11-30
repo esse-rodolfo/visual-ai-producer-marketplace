@@ -21,7 +21,7 @@ description: >-
    - **O par só difere no que se move.** O resto o modelo transforma em metamorfose. Quando só um objeto se move (a carga de um guindaste), o quadro de partida sai da chegada aprovada: placa limpa por edição sem máscara e cópia local só da área do objeto, para os dois serem idênticos ao pixel fora dele. A máscara por CLI do `nano_banana_flash` não está comprovada.
 5. **Personagem:** antes das cenas, um prompt de imagem de referência, corpo inteiro, roupa fixa e reconhecível (uma cor de camiseta), fundo neutro. Pedido "sem rosto": referência de costas, e cada cena diz `seen from behind`, `over the shoulder` ou `only the hands`. A mesma referência entra em toda cena com a pessoa.
 6. Passe cada prompt pela biblioteca da O-Side Media (`gerar-higgsfield` diz o caminho): HARD RULES do `SKILL.md` raiz, estrutura MCSLA de `skills/higgsfield-prompt/`, negativas de `skills/shared/negative-constraints.md`, e a sub-skill do caso (`higgsfield-seedance`, `higgsfield-character-design`, `higgsfield-shotlist-director`, `higgsfield-moodboard`).
-7. Entregue ao Rodolfo o par de prompts por cena com um resumo de uma linha em português embaixo de cada um. Só depois do Sim e da revisão do texto por um segundo agente (trava 6 do agente) entra `gerar-higgsfield`. Prompt de clipe com par de quadros no MAGI-2 segue o formato de `gerar-higgsfield/references/magi-2.md`.
+7. Entregue ao Rodolfo o par de prompts por cena com um resumo de uma linha em português embaixo de cada um. Só depois do Sim e do veredito do `revisor-prompt` (trava 6 do agente) entra `gerar-higgsfield`. Prompt de clipe com par de quadros no MAGI-2 segue o formato de `gerar-higgsfield/references/magi-2.md`.
 
 ## Regras de prompt
 
