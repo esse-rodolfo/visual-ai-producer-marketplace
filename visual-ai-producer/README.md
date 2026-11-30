@@ -4,14 +4,15 @@ Agente de direção artística e produção de mídia por IA. Recebe um roteiro,
 briefing ou um pedido de asset e devolve imagem, vídeo ou modelo 3D gerados,
 com o custo dito antes e cada peça aprovada em lote.
 
-## O que faz hoje (0.2.0)
+## O que faz hoje (0.4.0)
 
 | Peça | Estado |
 |---|---|
 | Roteiro em tabela de cenas, prompt de imagem e de movimento por cena | funciona |
 | Moodboard e regra de referência (só foto do cliente entra no gerador) | funciona |
 | Personagem consistente por imagem de referência, inclusive "sem rosto" | funciona |
-| Quadro inicial (imagem) aprovado, depois clipe (Seedance 2.0 / Kling 3.0) | funciona |
+| Quadro inicial (imagem) aprovado, depois clipe (Seedance 2.0 / Kling 3.0 / MAGI-2) | funciona |
+| Revisão do prompt por um segundo agente antes do gasto; portão medido em quadros antes de mostrar o clipe | funciona |
 | Loop fechado com o mesmo quadro no início e no fim | funciona |
 | Foto de produto, imagem de marca por IA (mockup, embalagem, merch), thumbnail, Soul ID | pelas skills oficiais no envelope |
 | Logo, kit de marca, brandbook, arte estática em SVG ou HTML | fora daqui: `brand-designer` |
@@ -32,8 +33,10 @@ Ou pela Aura. Nada é gerado sem um Sim na conversa depois do custo.
    foto do cliente entra no gerador; foto de fabricante, Street View ou banco
    de imagem só descreve o prompt.
 2. Escreve a tabela de cenas e os prompts, pela biblioteca da O-Side Media.
-3. Diz o custo de cada job (`higgsfield generate cost`) e espera o Sim.
-4. Gera os quadros, você aprova, só então anima.
+3. Diz o custo de cada job (`higgsfield generate cost`) e para: o texto passa
+   por um segundo agente que não o escreveu e por você antes do Sim.
+4. Gera os quadros, você aprova, só então anima. Cada clipe é medido em
+   quadros extraídos antes de chegar a você.
 5. Grava tudo em `producao/` do planning do projeto, com `registro.md`.
 
 ## O que não faz

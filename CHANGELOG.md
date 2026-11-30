@@ -3,6 +3,24 @@
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] - 2026-11-29
+
+Lições do vídeo do topo da Tradebras (lote E, 27 a 29/11).
+
+### Adicionado
+
+- Agente: trava 6, revisão antes do gasto. Prompt de clipe, e de quadro que custa crédito, passa por um segundo agente que não o escreveu e o Rodolfo lê o texto final. O produtor entrega texto, chamada e cotação e para; o job roda com o texto revisado sem mudar palavra (md5 conferido). O bloco `AUTORIZAÇÃO DO RODOLFO` não dispensa a trava.
+- Agente: portão medido do clipe antes de mostrar (pontas, monotonia, fundo, cadência, janela do celular), com a falha relatada pela medida, sem arredondar.
+- `gerar-higgsfield/references/magi-2.md`: chamada, custo, comportamento medido (crava a saída com 1 a 2 px, congela os últimos ~4 quadros, 25 q/s com um quase repetido por segundo, metamorfose do que difere no par, esteira sem quadro final, sem referência junto do par) e o formato de blocos rotulados, com a URL pública do guia.
+- `direcao-de-cena`: com par de quadros vence o par (medir antes, escrever em metros e segundos); o par só difere no que se move, com a receita de composição local para objeto único; um movimento de câmera por clipe; seção com as frases que já custaram clipe.
+- `producao-visual`: MAGI-2 na tabela de custo (2,5 por segundo, 1080p).
+
+### Alterado
+
+- Seedance `--mode fast` só prova a receita; o clipe final sai em `std` (`producao-visual` e `gerar-higgsfield`).
+- Sequência de um job em `gerar-higgsfield` para no custo até a revisão; o passo 5 manda o clipe pelo portão.
+- Trava 2: vídeo de banco serve só para descrever o movimento e não é baixado para o projeto.
+
 ## [0.3.1] - 2026-11-08
 
 ### Alterado

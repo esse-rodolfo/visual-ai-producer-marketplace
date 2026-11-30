@@ -24,9 +24,10 @@ Convenção, sem procedimento próprio; toda skill de peça parte daqui.
 | Modelo | Créditos |
 |---|---|
 | Seedance 2.0, 720p, sem áudio | 4,5 por segundo |
-| Seedance 2.0, 720p, `--mode fast` (rascunho) | 2,5 por segundo |
+| Seedance 2.0, 720p, `--mode fast` (só prova a receita; o clipe final sai em `std`) | 2,5 por segundo |
 | Seedance 2.0, 1080p | 12 por segundo; o site não precisa |
 | Kling 3.0, `--sound off` | 1,5 por segundo; movimento mais fraco |
+| MAGI-2, 1080p (a única), sem áudio (cotado em 29/11) | 2,5 por segundo |
 | Nano Banana 2 (imagem, quadro inicial) | 2 |
 | GPT Image 2 (imagem com texto ou layout) | 6,5 |
 
@@ -37,7 +38,7 @@ de 290 créditos. Sem rascunho e tudo certo de primeira: cerca de 120.
 
 1. **Direção:** tabela de cenas (câmera, ação, o que comunica). Custa zero.
 2. **Quadro:** imagem de referência do personagem e quadro inicial de cada cena (final também, quando o fim importa). Poucos créditos. Aprovado um a um.
-3. **Clipe:** só as cenas com quadro aprovado. Corte seco entre cenas; a passagem animada entre duas cenas deforma e custa um clipe a mais.
+3. **Clipe:** só as cenas com quadro aprovado e prompt revisado por um segundo agente e lido pelo Rodolfo (trava 6 do agente). Corte seco entre cenas; a passagem animada entre duas cenas deforma e custa um clipe a mais.
 
 Nenhum degrau começa sem o Sim do degrau anterior na conversa.
 
@@ -47,7 +48,8 @@ Nenhum degrau começa sem o Sim do degrau anterior na conversa.
 - Gerar sem dizer o custo antes, ou gerar fora do lote aprovado.
 - Rodar `higgsfield auth token`.
 - Treinar Soul ID de pessoa real sem autorização escrita dela.
-- Entregar sem olhar o resultado com `Read`.
+- Disparar o job de um prompt que você mesmo escreveu sem a revisão.
+- Mostrar quadro sem olhar com `Read`, ou clipe sem o portão medido do agente.
 
 ## Como verificar que ainda funciona
 

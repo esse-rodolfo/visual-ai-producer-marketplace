@@ -5,7 +5,7 @@
     "name": "Rodolfo (esse-rodolfo)"
   },
   "description": "Marketplace do plugin visual-ai-producer — agente de direção artística e produção de imagem, vídeo e 3D por IA, para Claude Code (Desktop, VSCode, terminal).",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "plugins": [
     {
       "name": "visual-ai-producer",
