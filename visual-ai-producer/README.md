@@ -4,7 +4,7 @@ Agente de direção artística e produção de mídia por IA. Recebe um roteiro,
 briefing ou um pedido de asset e devolve imagem, vídeo ou modelo 3D gerados,
 com o custo dito antes e cada peça aprovada em lote.
 
-## O que faz hoje (0.5.0)
+## O que faz hoje (0.5.1)
 
 | Peça | Estado |
 |---|---|
@@ -33,7 +33,7 @@ A revisão do prompt, pela Aura ou à mão:
 @visual-ai-producer:revisor-prompt revisa producao/prompts/<lote>/cena-NN-vNN.txt
 ```
 
-O revisor só lê: no Bash, o hook `hooks/revisor-bash.py` deixa passar só
+O revisor só lê: no Bash, o hook `hooks/revisor.py` deixa passar só
 `md5sum` e `wc`.
 
 ## Como ele trabalha
