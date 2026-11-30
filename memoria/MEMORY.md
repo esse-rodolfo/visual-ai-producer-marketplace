@@ -1,3 +1,4 @@
 
 - 2026-11-08: marca e arte determinística (logo, kit, carrossel em SVG/HTML) migram para o plugin `brand-designer`; aqui fica só peça com imagem gerada por IA. Rota de `gerar-higgsfield/SKILL.md` linha 33 e README ainda apontam pro higgsfield-brandkit; trocar na próxima release (ver handoff 2026-11-08).
 - 2026-11-08: v0.3.1 lançada (commit 8db096b, tag v0.3.1). Rota de marca trocada: logo, kit, brandbook e arte estática vão para o `brand-designer`; `higgsfield-brandkit` fica só para imagem de marca gerada por IA. Agente ganhou o item no `Fora de escopo`. Handoff 2026-11-08 fechado.
+- 2026-11-29: v0.4.0 traz as lições do lote E da Tradebras: trava 6 (revisão do prompt por segundo agente e leitura do Rodolfo antes do job), portão medido do clipe na ficha, referência do MAGI-2 em `gerar-higgsfield/references/magi-2.md`, armadilhas de texto em `direcao-de-cena`.
