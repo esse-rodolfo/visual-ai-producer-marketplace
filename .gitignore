@@ -21,3 +21,5 @@ Thumbs.db
 
 # Runtime do Claude Code
 .claude/settings.local.json
+memoria/sessoes/
+memoria/ultima-sessao.md
