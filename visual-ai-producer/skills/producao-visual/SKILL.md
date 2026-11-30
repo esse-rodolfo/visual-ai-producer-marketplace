@@ -38,7 +38,7 @@ de 290 créditos. Sem rascunho e tudo certo de primeira: cerca de 120.
 
 1. **Direção:** tabela de cenas (câmera, ação, o que comunica). Custa zero.
 2. **Quadro:** imagem de referência do personagem e quadro inicial de cada cena (final também, quando o fim importa). Poucos créditos. Aprovado um a um.
-3. **Clipe:** só as cenas com quadro aprovado e prompt revisado por um segundo agente e lido pelo Rodolfo (trava 6 do agente). Corte seco entre cenas; a passagem animada entre duas cenas deforma e custa um clipe a mais.
+3. **Clipe:** só as cenas com quadro aprovado e prompt aprovado pelo `revisor-prompt` e lido pelo Rodolfo (trava 6 do agente). Corte seco entre cenas; a passagem animada entre duas cenas deforma e custa um clipe a mais.
 
 Nenhum degrau começa sem o Sim do degrau anterior na conversa.
 
@@ -48,7 +48,7 @@ Nenhum degrau começa sem o Sim do degrau anterior na conversa.
 - Gerar sem dizer o custo antes, ou gerar fora do lote aprovado.
 - Rodar `higgsfield auth token`.
 - Treinar Soul ID de pessoa real sem autorização escrita dela.
-- Disparar o job de um prompt que você mesmo escreveu sem a revisão.
+- Disparar o job sem o veredito APROVADO do `revisor-prompt` com md5 igual ao do arquivo.
 - Mostrar quadro sem olhar com `Read`, ou clipe sem o portão medido do agente.
 
 ## Como verificar que ainda funciona

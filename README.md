@@ -16,13 +16,14 @@ Depois rode `/visual-ai-producer:setup` e `/visual-ai-producer:doctor`.
 
 | Plugin | O quê |
 |---|---|
-| [visual-ai-producer](visual-ai-producer/) | roteiro vira cenas e prompts; moodboard; personagem consistente; custo antes; geração de imagem, vídeo e GLB no Higgsfield em lote aprovado |
+| [visual-ai-producer](visual-ai-producer/) | roteiro vira cenas e prompts; moodboard; personagem consistente; custo antes; geração de imagem, vídeo e GLB no Higgsfield em lote aprovado; agente `revisor-prompt`, que revisa o prompt antes do gasto |
 
 ## Verificar antes de publicar
 
 ```bash
 wc -l visual-ai-producer/skills/*/SKILL.md      # cada um até 60 linhas
-grep -c "Gatilhos:" visual-ai-producer/agents/visual-ai-producer.md   # 1
+grep -c "Gatilhos:" visual-ai-producer/agents/*.md   # 1 por agente
+python visual-ai-producer/hooks/revisor-bash.py --self-check   # self-check ok
 ```
 
 ## Licença

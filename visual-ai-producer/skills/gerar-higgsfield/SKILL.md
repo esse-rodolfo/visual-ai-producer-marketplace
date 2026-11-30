@@ -40,8 +40,8 @@ Nada disso aparece no catálogo do Claude: leia pelo caminho, com `Read`. As ski
 
 1. Prompt pronto e aprovado (de `direcao-de-cena`).
 2. Lint, só para Seedance: `(cd "$O" && python -X utf8 -s scripts/seedance_lint.py --preflight --model seedance_2_0 --ar 16:9 --duration 4 --file <prompt.txt>)`. `FAIL` volta para o prompt; `WARN` se corrige ou se justifica.
-3. Custo: `higgsfield generate cost <modelo> --prompt "..." [flags]`. Entregue o texto (arquivo e md5), a chamada completa e a cotação, e **pare**: o texto vai a um segundo agente e ao Rodolfo (trava 6 do agente).
-4. Geração, só com o Sim e o texto revisado sem mudar palavra (md5 do texto e dos quadros conferidos antes): `higgsfield generate create <modelo> --prompt "..." [--image|--start-image|--end-image <foto-do-cliente>] [flags] --wait`. Imagem de referência só de `producao/entrada/` ou gerada por você.
+3. Custo: `higgsfield generate cost <modelo> --prompt "..." [flags]`. Entregue o texto (arquivo e md5), a chamada completa e a cotação, e **pare**: o texto vai ao `visual-ai-producer:revisor-prompt` e ao Rodolfo (trava 6 do agente).
+4. Geração, só com o Sim e o bloco `REVISÃO DO PROMPT` com `Veredito: APROVADO`, md5 do arquivo e dos quadros iguais aos do bloco, conferidos logo antes: `higgsfield generate create <modelo> --prompt "..." [--image|--start-image|--end-image <foto-do-cliente>] [flags] --wait`. Imagem de referência só de `producao/entrada/` ou gerada por você.
 5. Salve em `producao/quadros/` ou `producao/clipes/`; quadro olhado com `Read`, clipe pelo portão do agente; registre em `registro.md`.
 
 Padrões: vídeo `seedance_2_0 --resolution 720p --generate_audio false --duration 4`; `--mode fast` só prova a receita, o clipe final sai em `--mode std`; imagem `nano_banana_2 --aspect_ratio 16:9`; imagem com texto ou layout `gpt_image_2`.

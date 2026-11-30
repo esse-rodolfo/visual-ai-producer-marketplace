@@ -3,6 +3,22 @@
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] - 2026-11-29
+
+Revisor fixo de prompt, para a trava 6 não depender de quem orquestra lembrar
+de chamar alguém.
+
+### Adicionado
+
+- Agente `revisor-prompt`: só leitura, lê o arquivo do prompt, a chamada, os quadros, o roteiro e as regras do projeto (marca de terceiro, rótulo, rosto, placa, wordmark, entrada só do cliente, forma do MAGI-2, frases que já custaram clipe) e devolve o bloco `REVISÃO DO PROMPT` com arquivo, md5, palavras, md5 dos quadros e veredito APROVADO, AJUSTAR ou REPROVADO, mais os achados com o trecho exato. Aponta a troca, não reescreve o texto.
+- Hook `hooks/revisor-bash.py` (PreToolUse, Bash): o `revisor-prompt` roda só `md5sum` e `wc`, sem operador de shell; o resto é negado e `~/.claude/gravis/PARAR` nega tudo dele. A sessão principal e os outros agentes não são tocados. `--self-check` cobre os casos.
+
+### Alterado
+
+- Trava 6 do produtor: o revisor é o `visual-ai-producer:revisor-prompt`. O produtor para com a pendência de chamá-lo e só gera quando o pedido traz o bloco com `Veredito: APROVADO` e o `md5sum` do arquivo e dos quadros, conferido logo antes do job, bate com o bloco. Sem o bloco, com AJUSTAR, REPROVADO ou md5 diferente, devolve a pendência. A linha do `registro.md` cita veredito e md5.
+- `Fora de escopo` do produtor ganha "revisar o próprio prompt (use `revisor-prompt`)"; publicar e gastar crédito viram um item só.
+- `gerar-higgsfield`, `producao-visual`, `direcao-de-cena` e os READMEs apontam para o revisor fixo.
+
 ## [0.4.0] - 2026-11-29
 
 Lições do vídeo do topo da Tradebras (lote E, 27 a 29/11).
