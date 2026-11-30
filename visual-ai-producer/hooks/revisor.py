@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: o revisor-prompt só roda md5sum e wc no Bash.
+"""PreToolUse hook: o revisor-prompt só roda md5sum e wc no Bash e lê os
+arquivos deste plugin sem diálogo.
 
 O revisor é só leitura, mas precisa do md5 do texto que revisou, e Read, Glob
 e Grep não calculam hash. Ele ganha o Bash e este hook corta o resto: só o
@@ -11,13 +12,16 @@ outros agentes saem calados.
 | outro agente, sessão principal ou outra tool     | calado  |
 | existe ~/.claude/gravis/PARAR                    | deny    |
 | md5sum ou wc com caminhos, sem operador de shell | allow   |
-| qualquer outro comando                           | deny    |
+| qualquer outro comando no Bash                   | deny    |
+| Read de arquivo dentro deste plugin              | allow   |
+| Read fora do plugin                              | calado  |
 
 O allow pula o diálogo de permissão: rodando em background o revisor não tem
-a quem perguntar, e md5sum e wc não escrevem nada. Sem auditoria: nada aqui
-escreve, envia ou gasta.
+a quem perguntar, md5sum e wc não escrevem nada, e a referência do MAGI-2 mora
+no cache do plugin, fora do projeto. Sem auditoria: nada aqui escreve, envia
+ou gasta.
 
-Self-check: python revisor-bash.py --self-check
+Self-check: python revisor.py --self-check
 """
 
 import json
@@ -29,6 +33,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 GRAVIS = Path.home() / ".claude" / "gravis"
+PLUGIN = Path(__file__).resolve().parent.parent
 AGENTE = "revisor-prompt"
 # Caminho entre aspas simples, aspas duplas sem $ nem crase, ou palavra solta
 # sem nenhum operador de shell. Nada de ; & | < > $ ( ) crase nem quebra de linha.
@@ -36,13 +41,24 @@ ARG = r"""(?:'[^'\n]*'|"[^"$`\\\n]*"|[^\s'"$`\\;&|<>(){}]+)"""
 PERMITIDO = re.compile(r"\s*(?:md5sum|wc)(?:[ \t]+%s)+[ \t]*" % ARG)
 
 
-def decidir(comando, agent_type, gravis=GRAVIS):
-    """'visual-ai-producer:revisor-prompt' (subagente) ou 'revisor-prompt' (--agent)."""
-    if str(agent_type or "").split(":")[-1] != AGENTE:
+def do_plugin(caminho):
+    try:
+        return bool(caminho) and Path(caminho).resolve().is_relative_to(PLUGIN)
+    except (OSError, ValueError):
+        return False
+
+
+def decidir(tool, entrada, agent_type, gravis=GRAVIS):
+    """agent_type 'visual-ai-producer:revisor-prompt' (subagente) ou 'revisor-prompt' (--agent)."""
+    if tool not in ("Bash", "Read") or str(agent_type or "").split(":")[-1] != AGENTE:
         return None, ""
     if (gravis / "PARAR").exists():
         return "deny", "~/.claude/gravis/PARAR existe: nada do revisor-prompt roda."
-    if PERMITIDO.fullmatch(comando):
+    if tool == "Read":
+        if do_plugin(str(entrada.get("file_path") or "")):
+            return "allow", "revisor-prompt: leitura de arquivo do próprio plugin."
+        return None, ""
+    if PERMITIDO.fullmatch(str(entrada.get("command") or "")):
         return "allow", "revisor-prompt: md5sum ou wc, só leitura."
     return "deny", ("revisor-prompt é só leitura: no Bash roda só `md5sum <arquivo>` "
                     "e `wc -w <arquivo>`, sem operador de shell.")
@@ -53,10 +69,11 @@ def main(gravis=GRAVIS):
         payload = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     except (ValueError, OSError):
         return 0
-    if not isinstance(payload, dict) or payload.get("tool_name") != "Bash":
+    if not isinstance(payload, dict):
         return 0
-    comando = str((payload.get("tool_input") or {}).get("command") or "")
-    decisao, motivo = decidir(comando, payload.get("agent_type"), gravis)
+    entrada = payload.get("tool_input")
+    decisao, motivo = decidir(payload.get("tool_name"), entrada if isinstance(entrada, dict) else {},
+                              payload.get("agent_type"), gravis)
     if decisao:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
@@ -75,9 +92,10 @@ def self_check():
     with tempfile.TemporaryDirectory() as d:
         gravis = Path(d)  # nunca o ~/.claude/gravis de verdade
 
-        def rodar(comando, agente=eu, tool="Bash"):
+        def rodar(comando, agente=eu, tool="Bash", caminho=""):
             bruto = json.dumps({"tool_name": tool, "agent_type": agente,
-                                "tool_input": {"command": comando}}, ensure_ascii=False)
+                                "tool_input": {"command": comando, "file_path": caminho}},
+                               ensure_ascii=False)
             sys.stdin = io.TextIOWrapper(io.BytesIO(bruto.encode("utf-8")), encoding="cp1252")
             saida = io.StringIO()
             with contextlib.redirect_stdout(saida):
@@ -108,8 +126,20 @@ def self_check():
                     "python -c 1", "echo oi > prompt.txt"):
             assert rodar(nao) == "deny", nao
 
+        # Read: arquivo do próprio plugin, allow; fora dele, calado (diálogo normal)
+        def ler(caminho, agente=eu):
+            return rodar("", agente=agente, tool="Read", caminho=caminho)
+        ref = PLUGIN / "skills" / "gerar-higgsfield" / "references" / "magi-2.md"
+        assert ler(str(ref)) == "allow"
+        assert ler(str(ref).replace("\\", "/").upper()) == "allow"
+        assert ler(str(PLUGIN / "skills" / ".." / ".." / ".." / "segredo.env")) == "calado"
+        assert ler(str(Path.home() / ".claude" / "settings.json")) == "calado"
+        assert ler("") == "calado"
+        assert ler(str(ref), agente="visual-ai-producer:visual-ai-producer") == "calado"
+
         # PARAR nega até o permitido
         (gravis / "PARAR").write_text("", encoding="utf-8")
+        assert ler(str(ref)) == "deny"
         assert rodar("md5sum a.txt") == "deny"
         assert rodar("md5sum a.txt", agente="aura") == "calado"
     print("self-check ok")

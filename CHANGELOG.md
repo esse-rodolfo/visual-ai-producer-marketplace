@@ -3,6 +3,19 @@
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.1] - 2026-11-29
+
+Achados do primeiro teste do `revisor-prompt` (no `guindaste-v02.txt` da Tradebras, sem gasto).
+
+### Corrigido
+
+- O revisor não conseguia ler `references/magi-2.md`: o cache do plugin fica fora do projeto e o `Read` caía no diálogo de permissão, que em background é negado. O hook passa a liberar o `Read` de arquivo dentro do próprio plugin para o `revisor-prompt` (caminho resolvido, `..` e link para fora não passam); fora do plugin segue o fluxo normal.
+- Item 7 do revisor cobrava `--mode std` no MAGI-2, que não tem `--mode`: a regra vale só para o Seedance.
+
+### Alterado
+
+- Hook renomeado de `hooks/revisor-bash.py` para `hooks/revisor.py`, com matcher `Bash|Read`.
+
 ## [0.5.0] - 2026-11-29
 
 Revisor fixo de prompt, para a trava 6 não depender de quem orquestra lembrar

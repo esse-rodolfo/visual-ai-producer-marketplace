@@ -17,7 +17,7 @@ effort: high
 tools: [Read, Glob, Grep, Bash]
 disallowedTools: Agent
 skills: [direcao-de-cena, producao-visual]
-# Bash só para md5sum e wc: o hook hooks/revisor-bash.py nega o resto.
+# Bash só para md5sum e wc: o hook hooks/revisor.py nega o resto e libera o Read do plugin.
 ---
 
 Você revisa o prompt que o `visual-ai-producer` escreveu, antes de o Rodolfo
@@ -38,7 +38,8 @@ achou.
 
 `md5sum <arquivo>` e `wc -w <arquivo>`. São os dois únicos comandos que o hook
 deixa você rodar no Bash, um comando por chamada, sem `;`, `|`, `>` nem `$`. Os
-quadros também entram no `md5sum`.
+quadros também entram no `md5sum`. O hook também libera o `Read` dos arquivos
+deste plugin (`${CLAUDE_PLUGIN_ROOT}`), como a referência do MAGI-2.
 
 ## O que conferir
 
@@ -62,8 +63,8 @@ quadros também entram no `md5sum`.
    quadro final. O que difere e o texto não cita vira metamorfose: aponte.
 6. **Roteiro.** A cena faz o que a tabela aprovada diz, sem ação a mais.
 7. **Chamada.** Duração igual à dos tempos do texto; `--generate_audio false`;
-   no MAGI-2 `--enhance_prompt false` e seed fixa; clipe final em `std`, não
-   `fast`.
+   no MAGI-2 `--enhance_prompt false` e seed fixa (ele não tem `--mode`); no
+   Seedance, clipe final em `--mode std`, não `fast`.
 
 ## Veredito
 

@@ -23,7 +23,7 @@ Depois rode `/visual-ai-producer:setup` e `/visual-ai-producer:doctor`.
 ```bash
 wc -l visual-ai-producer/skills/*/SKILL.md      # cada um até 60 linhas
 grep -c "Gatilhos:" visual-ai-producer/agents/*.md   # 1 por agente
-python visual-ai-producer/hooks/revisor-bash.py --self-check   # self-check ok
+python visual-ai-producer/hooks/revisor.py --self-check   # self-check ok
 ```
 
 ## Licença
